@@ -75,6 +75,7 @@ def run():
         if hp and f["hf"] and hp["form_l5"] == "-----": hp["form_l5"] = f["hf"][:5]
         if ap and f["af"] and ap["form_l5"] == "-----": ap["form_l5"] = f["af"][:5]
         out.append({**f, "prediction": predict_fixture(hp, ap)})
+    DB_PATH.parent.mkdir(parents=True, exist_ok=True)
     conn = sqlite3.connect(DB_PATH)
     conn.execute("CREATE TABLE IF NOT EXISTS snapshots (id INTEGER PRIMARY KEY, updated_at TEXT, payload TEXT)")
     conn.execute("DELETE FROM snapshots")
